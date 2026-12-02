@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, maximum-scale=1.0" />
+
+    <title>Jonathan Lee's HCDE 439 Physical Computing Page!</title>
+
+    <link href="style.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <h1>Jonathan Lee's Assignment 6!</h1>
+    <div class="header">
+      <img src="20261201_231753.gif" />
+      <img src="20261201_232049.jpg" />
+    </div>
+    <div>
+      <img src="a6schematic.jpg" />
+    </div>
+    <div>
+      <p>I used 220 ohm resistor because the green and red LEDs both need around 150 ohm resistors, and the closest I had on hand were 220 ohm resistors.</p>
+      <code>
+        Code Chunk
+<br> // Joystick X pin
+<br> const int X_PIN = A0;
+<br> // Joystick Y pin
+<br> const int Y_PIN = A1;
+<br> // Green LED pin
+<br> const int GREEN_PIN = 9;
+<br> // Red LED pin
+<br> const int RED_PIN = 10;
+<br>
+<br> void setup()
+<br> {
+<br>   // Start serial
+<br>   Serial.begin(9600);
+<br>   // LEDs are outputs
+<br>   pinMode(GREEN_PIN, OUTPUT);
+<br>   pinMode(RED_PIN, OUTPUT);
+<br> }
+<br>
+<br> void loop()
+<br> {
+<br>   // Send X (0 to 1023, about 512 at center)
+<br>   Serial.print(analogRead(X_PIN));
+<br>   // Comma between the numbers
+<br>   Serial.print(",");
+<br>   // Send Y (0 to 1023, about 512 at center) and a newline
+<br>   Serial.println(analogRead(Y_PIN));
+<br>
+<br>   // If the page sends the state, read it
+<br>   if (Serial.available() > 0)
+<br>   {
+<br>     // gets the state
+<br>     char State = Serial.read();
+<br>     // W = win: green on, red off
+<br>     if (State == 'W')
+<br>     {
+<br>       digitalWrite(GREEN_PIN, HIGH);
+<br>       digitalWrite(RED_PIN, LOW);
+<br>     }
+<br>     // L = lose: red on, green off
+<br>     if (State == 'L')
+<br>     {
+<br>       digitalWrite(GREEN_PIN, LOW);
+<br>       digitalWrite(RED_PIN, HIGH);
+<br>     }
+<br>     // C = clear: both off
+<br>     if (State == 'C')
+<br>     {
+<br>       digitalWrite(GREEN_PIN, LOW);
+<br>       digitalWrite(RED_PIN, LOW);
+<br>     }
+<br>   }
+<br>   // Wait 20 ms
+<br>   delay(20);
+<br> }
+      </code>
+      <br><a href="reactiongame.js">View the .js code (reactiongame.js)</a>
+      <br><a href="reactiongame.html">Play the reaction game (reactiongame.html)</a>
+    </div>
+  </body>
+</html>
